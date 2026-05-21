@@ -15,7 +15,6 @@ public class SteelPressBlock extends MechanicalPressBlock {
 
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        // Cria diretamente a sua SteelPressBlockEntity usando o tipo registrado
         return ModBlocks.STEEL_PRESS_BE.get().create(pos, state);
     }
 

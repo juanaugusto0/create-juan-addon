@@ -3,10 +3,10 @@
 	"textures": {
 		"4": "create_juan:block/steel_press_side",
 		"particle": "create_juan:block/steel_press_side",
-		"gearbox_top": "create_juan:block/gearbox_top",
-		"gearbox": "create_juan:block/gearbox",
-		"mechanical_press_top": "create_juan:block/steel_press_top",
-		"mechanical_press_bottom": "create_juan:block/steel_press_bottom"
+		"gearbox_top": "create_juan:block/steel_press_gearbox_top",
+		"gearbox": "create_juan:block/steel_press_gearbox",
+		"mechanical_press_top": "create:block/mechanical_press_top",
+		"mechanical_press_bottom": "create:block/mechanical_press_bottom"
 	},
 	"elements": [
 		{
@@ -18,7 +18,7 @@
 				"east": {"uv": [0, 0, 16, 2], "texture": "#4"},
 				"south": {"uv": [0, 0, 16, 2], "texture": "#gearbox"},
 				"west": {"uv": [0, 0, 16, 2], "texture": "#4"},
-				"up": {"uv": [0, 0, 16, 16], "texture": "#steel_press_top"},
+				"up": {"uv": [0, 0, 16, 16], "texture": "#mechanical_press_top"},
 				"down": {"uv": [0, 0, 16, 16], "texture": "#gearbox"}
 			}
 		},
@@ -29,7 +29,7 @@
 			"faces": {
 				"north": {"uv": [2, 2, 14, 12], "texture": "#gearbox"},
 				"south": {"uv": [2, 2, 14, 12], "texture": "#gearbox"},
-				"down": {"uv": [2, 1, 14, 15], "texture": "#steel_press_bottom"}
+				"down": {"uv": [2, 1, 14, 15], "texture": "#mechanical_press_bottom"}
 			}
 		},
 		{

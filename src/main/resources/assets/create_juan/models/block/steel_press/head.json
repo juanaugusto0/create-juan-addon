@@ -1,8 +1,8 @@
 {
-	"credit": "Model generated using MrCrayfish's Model Creator (https://mrcrayfish.com/tools?id=mc)",
+	"credit": "Model generated using MrCrayfish's Model Creator",
 	"textures": {
-		"mechanical_press_head": "create_juan:block/mechanical_press_head",
-		"mechanical_press_pole": "create_juan:block/mechanical_press_pole"
+		"mechanical_press_head": "create_juan:block/steel_press_head",
+		"mechanical_press_pole": "create:block/mechanical_press_pole"
 	},
 	"elements": [
 		{

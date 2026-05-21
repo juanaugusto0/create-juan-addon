@@ -3,8 +3,6 @@ package net.juanaugusto0.createjuanmod.content;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntityRenderer;
 import com.simibubi.create.content.kinetics.press.PressingBehaviour;
-
-import dev.engine_room.flywheel.api.visualization.VisualizationManager;
 import net.createmod.catnip.render.CachedBuffers;
 import net.createmod.catnip.render.SuperByteBuffer;
 import net.juanaugusto0.createjuanmod.ModPartials;
@@ -22,18 +20,25 @@ public class SteelPressRenderer extends KineticBlockEntityRenderer<SteelPressBlo
 
     @Override
     public boolean shouldRenderOffScreen(SteelPressBlockEntity be) {
-        return true;
+        return true; 
     }
 
     @Override
-    protected void renderSafe(SteelPressBlockEntity be, float partialTicks, PoseStack ms, MultiBufferSource buffer,
-                              int light, int overlay) {
-        super.renderSafe(be, partialTicks, ms, buffer, light, overlay);
-
-        if (VisualizationManager.supportsVisualization(be.getLevel()))
-            return;
+    protected void renderSafe(SteelPressBlockEntity be, float partialTicks, PoseStack ms, MultiBufferSource buffer, int light, int overlay) {
 
         BlockState blockState = be.getBlockState();
+
+        // 1. RENDERIZAR O EIXO (SHAFT) MANUALMENTE
+        // Pegamos o modelo do eixo padrão do Create
+        BlockState shaftState = shaft(getRotationAxisOf(be));
+        SuperByteBuffer shaftRender = CachedBuffers.block(shaftState);
+        
+        // CORREÇÃO: Usamos o método nativo do Create que rotaciona o eixo automaticamente
+        // baseado na força cinética recebida e aplica a iluminação correta
+        standardKineticRotationTransform(shaftRender, be, light)
+                   .renderInto(ms, buffer.getBuffer(RenderType.solid()));
+
+        // 2. RENDERIZAR A CABEÇA DA PRENSA ANIMADA
         PressingBehaviour pressingBehaviour = be.getPressingBehaviour();
         float renderedHeadOffset = pressingBehaviour.getRenderedHeadOffset(partialTicks) * pressingBehaviour.mode.headOffset;
 
@@ -42,6 +47,7 @@ public class SteelPressRenderer extends KineticBlockEntityRenderer<SteelPressBlo
             blockState,
             blockState.getValue(BlockStateProperties.HORIZONTAL_FACING)
         );
+        
         headRender.translate(0, -renderedHeadOffset, 0)
                   .light(light)
                   .renderInto(ms, buffer.getBuffer(RenderType.solid()));
@@ -49,6 +55,6 @@ public class SteelPressRenderer extends KineticBlockEntityRenderer<SteelPressBlo
 
     @Override
     protected BlockState getRenderedBlockState(SteelPressBlockEntity be) {
-        return shaft(getRotationAxisOf(be));
+        return shaft(getRotationAxisOf(be)); 
     }
 }
