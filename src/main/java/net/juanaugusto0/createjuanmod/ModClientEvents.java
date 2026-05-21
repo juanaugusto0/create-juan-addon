@@ -10,7 +10,6 @@ public class ModClientEvents {
     
     @SubscribeEvent
     public static void onModelRegister(ModelEvent.RegisterAdditional event) {
-        // CORRIGIDO: Agora estamos de fato dizendo ao evento para registrar o modelo!
         event.register(ModPartials.STEEL_PRESS_HEAD.modelLocation());
     }
 }

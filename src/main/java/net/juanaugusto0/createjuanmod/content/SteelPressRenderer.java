@@ -28,17 +28,14 @@ public class SteelPressRenderer extends KineticBlockEntityRenderer<SteelPressBlo
 
         BlockState blockState = be.getBlockState();
 
-        // 1. RENDERIZAR O EIXO (SHAFT) MANUALMENTE
-        // Pegamos o modelo do eixo padrão do Create
+
         BlockState shaftState = shaft(getRotationAxisOf(be));
         SuperByteBuffer shaftRender = CachedBuffers.block(shaftState);
         
-        // CORREÇÃO: Usamos o método nativo do Create que rotaciona o eixo automaticamente
-        // baseado na força cinética recebida e aplica a iluminação correta
+
         standardKineticRotationTransform(shaftRender, be, light)
                    .renderInto(ms, buffer.getBuffer(RenderType.solid()));
 
-        // 2. RENDERIZAR A CABEÇA DA PRENSA ANIMADA
         PressingBehaviour pressingBehaviour = be.getPressingBehaviour();
         float renderedHeadOffset = pressingBehaviour.getRenderedHeadOffset(partialTicks) * pressingBehaviour.mode.headOffset;
 
