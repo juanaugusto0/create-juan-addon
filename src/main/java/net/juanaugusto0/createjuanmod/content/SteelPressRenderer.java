@@ -1,5 +1,7 @@
 package net.juanaugusto0.createjuanmod.content;
 
+import javax.annotation.Nonnull;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntityRenderer;
 import com.simibubi.create.content.kinetics.press.PressingBehaviour;
@@ -19,7 +21,7 @@ public class SteelPressRenderer extends KineticBlockEntityRenderer<SteelPressBlo
     }
 
     @Override
-    public boolean shouldRenderOffScreen(SteelPressBlockEntity be) {
+    public boolean shouldRenderOffScreen(@Nonnull SteelPressBlockEntity be) {
         return true; 
     }
 

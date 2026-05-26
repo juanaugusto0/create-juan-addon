@@ -5,6 +5,9 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+
+import javax.annotation.Nonnull;
+
 import com.tterrag.registrate.Registrate;
 
 @Mod(CreateJuanMod.MOD_ID)
@@ -38,7 +41,7 @@ public class CreateJuanMod {
         }
 
         @Override
-        public ModRegistrate registerEventListeners(IEventBus bus) {
+        public ModRegistrate registerEventListeners(@Nonnull IEventBus bus) {
             return (ModRegistrate) super.registerEventListeners(bus);
         }
     }
