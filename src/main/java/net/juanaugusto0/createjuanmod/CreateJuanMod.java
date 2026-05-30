@@ -14,18 +14,17 @@ import com.tterrag.registrate.Registrate;
 public class CreateJuanMod {
 
     public static final String MOD_ID = "create_juan";
-    
 
     private static final ModRegistrate REGISTRATE = new ModRegistrate(MOD_ID);
 
     public CreateJuanMod(FMLJavaModLoadingContext context) {
         IEventBus modEventBus = context.getModEventBus();
-        
 
         REGISTRATE.registerEventListeners(modEventBus);
-        
 
         ModBlocks.register();
+
+        net.juanaugusto0.createjuanmod.network.ModMessages.register();
 
         MinecraftForge.EVENT_BUS.register(this);
     }
@@ -33,7 +32,6 @@ public class CreateJuanMod {
     public static Registrate getRegistrate() {
         return REGISTRATE;
     }
-
 
     private static final class ModRegistrate extends Registrate {
         protected ModRegistrate(String modid) {

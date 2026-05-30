@@ -1,0 +1,1 @@
+net.juanaugusto0.createjuanmod.kubejs.CreateJuanModKubeJSPlugin
