@@ -25,41 +25,53 @@ public class AnvilInteractionLogic {
 
     public static final Set<UUID> PLAYERS_IN_MINIGAME = new HashSet<>();
 
-    public static void handlePhysicalInteraction(Player player, InteractionHand hand, BlockPos pos, AnvilInventoryHandler inventory) {
+    public static void handlePhysicalInteraction(Player player, InteractionHand hand, BlockPos pos,
+            AnvilInventoryHandler inventory) {
         ItemStack itemInHand = player.getItemInHand(hand);
 
         boolean isHammer = itemInHand.getTags()
                 .anyMatch(tag -> tag.location().toString().equals("forge:tools/hammers"));
 
-        if (itemInHand.isEmpty()) {
+        if (itemInHand.isEmpty() || player.isShiftKeyDown()) {
 
             if (!player.level().isClientSide()) {
                 int lastOccupied = inventory.getLastOccupiedSlot();
                 if (lastOccupied != -1) {
                     ItemStack extracted = inventory.extractItem(lastOccupied, 1, false);
-                    player.setItemInHand(hand, extracted);
-                    
+
+                    if (itemInHand.isEmpty()) {
+                        player.setItemInHand(hand, extracted);
+                    } else {
+                        if (!player.getInventory().add(extracted)) {
+                            player.drop(extracted, false);
+                        }
+                    }
+
                     syncInventoryToClients((ServerLevel) player.level(), player, inventory);
                 }
             }
 
         } else if (isHammer) {
-            
+
             if (inventory.getLastOccupiedSlot() == -1) {
                 if (!player.level().isClientSide()) {
-                    player.displayClientMessage(net.minecraft.network.chat.Component.literal("§cThere's no ingredients on the anvil"), true);
+                    player.displayClientMessage(
+                            net.minecraft.network.chat.Component.literal("§cThere's no ingredients on the anvil"),
+                            true);
                 }
             } else {
-                
-                if (!net.juanaugusto0.createjuanmod.kubejs.CreateJuanModKubeJSPlugin.checkRecipeValid(player, pos, player.level(), inventory)) {
+
+                if (!net.juanaugusto0.createjuanmod.kubejs.CreateJuanModKubeJSPlugin.checkRecipeValid(player, pos,
+                        player.level(), inventory)) {
                     if (!player.level().isClientSide()) {
-                        player.displayClientMessage(net.minecraft.network.chat.Component.literal("§cInvalid recipe"), true);
+                        player.displayClientMessage(net.minecraft.network.chat.Component.literal("§cInvalid recipe"),
+                                true);
                     }
-                    return; 
+                    return;
                 }
 
                 triggerForgingMinigame(player, inventory);
-            }   
+            }
 
         } else {
 
@@ -70,8 +82,8 @@ public class AnvilInteractionLogic {
                     itemToInsert.setCount(1);
 
                     inventory.insertItem(firstEmpty, itemToInsert, false);
-                    itemInHand.shrink(1); 
-                    
+                    itemInHand.shrink(1);
+
                     syncInventoryToClients((ServerLevel) player.level(), player, inventory);
                 }
             }
@@ -80,7 +92,7 @@ public class AnvilInteractionLogic {
 
     private static void syncInventoryToClients(ServerLevel level, Player player, AnvilInventoryHandler inventory) {
         BlockPos targetPos = player.blockPosition();
-        
+
         HitResult hit = player.pick(5.0D, 0.0F, false);
         if (hit.getType() == HitResult.Type.BLOCK) {
             BlockPos hitPos = ((BlockHitResult) hit).getBlockPos();
@@ -95,12 +107,14 @@ public class AnvilInteractionLogic {
             currentItems.add(inventory.getStackInSlot(i).copy());
         }
 
-        ModMessages.sendToClientsTrackingBlock(new ClientboundAnvilUpdatePacket(targetPos, currentItems), level, targetPos);
+        ModMessages.sendToClientsTrackingBlock(new ClientboundAnvilUpdatePacket(targetPos, currentItems), level,
+                targetPos);
     }
 
     private static void triggerForgingMinigame(Player player, AnvilInventoryHandler inventory) {
         if (player instanceof ServerPlayer serverPlayer) {
-            if (PLAYERS_IN_MINIGAME.contains(player.getUUID())) return;
+            if (PLAYERS_IN_MINIGAME.contains(player.getUUID()))
+                return;
             PLAYERS_IN_MINIGAME.add(player.getUUID());
             ModMessages.sendToPlayer(new ClientboundStartMinigamePacket(), serverPlayer);
         }
